@@ -1,0 +1,484 @@
+@import url('https://googleapis.com');
+
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --accent: #ffb703;
+  --accent-hover: #fb8500;
+  --bg-light: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Navigation Bar */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--white);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: var(--accent-hover);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-light);
+}
+
+.nav-cta {
+  background-color: var(--accent);
+  color: var(--primary) !important;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover {
+  background-color: var(--accent-hover);
+  color: var(--white) !important;
+}
+
+/* Hero Section */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(255, 183, 3, 0.2);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 5px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin: 0 0 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+header p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  font-size: 1.1rem;
+  color: #dbeafe;
+}
+
+.hero-btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  background-color: #ffc32b;
+}
+
+/* Shared Section Layout */
+section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 65px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* About Tr. Thiri Card */
+.teacher-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.teacher-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border: 5px solid var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(30, 60, 114, 0.2);
+}
+
+.teacher-badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.teacher-info h3 {
+  margin: 0 0 12px;
+  font-size: 1.8rem;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.teacher-bio {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.teacher-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.highlight-item {
+  background-color: var(--bg-light);
+  padding: 12px 15px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+}
+
+.highlight-item strong {
+  display: block;
+  color: var(--primary);
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.highlight-item span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* 4 Skills Bar */
+.skills-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.skill-pill {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-bottom: 4px solid var(--accent);
+}
+
+.skill-pill span {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.skill-pill strong {
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.level-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s;
+}
+
+.level-card:hover {
+  transform: translateY(-4px);
+}
+
+.level-tag {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.level-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+.level-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Timetable Section */
+.timetable-wrapper {
+  background: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+th, td {
+  padding: 18px 22px;
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.day-badge {
+  background-color: #fef3c7;
+  color: #b45309;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+.course-cell {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Contact & Payment Section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.contact-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+.contact-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 20px;
+}
+
+.info-highlight {
+  background-color: #f1f5f9;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-btn {
+  display: inline-block;
+  text-align: center;
+  background-color: var(--primary);
+  color: var(--white);
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+  background-color: var(--primary-light);
+}
+
+.action-btn.kpay-btn {
+  background-color: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.action-btn.kpay-btn:hover {
+  background-color: #ffc32b;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primary);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 25px 20px;
+  font-size: 0.9rem;
+}
+
+/* Responsive Mobile Adjustments */
+@media (max-width: 750px) {
+  .teacher-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 20px;
+  }
+  .highlight-item {
+    text-align: left;
+  }
+}
+
+@media (max-width: 650px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+  .skills-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a:not(.nav-cta) {
+    display: none;
+  }
+  th, td {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+  }
+}
+
